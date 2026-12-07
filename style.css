@@ -1,0 +1,200 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #080b20, #171033, #090b20);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    animation: fadeIn 1s ease;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #bda4ff;
+}
+
+.subtitle {
+    color: #aaa6c8;
+    margin: 8px 0 25px;
+    font-size: 13px;
+}
+
+.game-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(180,140,255,0.3);
+    border-radius: 25px;
+    padding: 35px 25px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+}
+
+.game-icon {
+    font-size: 55px;
+    margin-bottom: 12px;
+    animation: float 3s infinite ease-in-out;
+}
+
+h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.description {
+    font-size: 13px;
+    color: #aaa6c8;
+    line-height: 1.8;
+}
+
+.range {
+    display: flex;
+    justify-content: space-between;
+    color: #bda4ff;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 25px 0 10px;
+}
+
+input {
+    width: 100%;
+    padding: 17px;
+    background: #11152d;
+    border: 2px solid #51417d;
+    border-radius: 12px;
+    color: white;
+    font-size: 20px;
+    text-align: center;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 15px #8b5cf6;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #8b5cf6, #ec4899);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(168,85,247,0.4);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#message {
+    margin: 20px 0;
+    min-height: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #c4b5fd;
+}
+
+#message.correct {
+    color: #4ade80;
+    animation: pop 0.4s ease;
+}
+
+#message.wrong {
+    color: #fb7185;
+    animation: shake 0.4s ease;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.stat-box {
+    padding: 18px 10px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.stat-box span {
+    font-size: 23px;
+}
+
+.stat-box h2 {
+    margin: 8px 0 3px;
+    color: #c4b5fd;
+}
+
+.stat-box p {
+    font-size: 11px;
+    color: #aaa6c8;
+}
+
+.restart {
+    background: linear-gradient(90deg, #334155, #475569);
+}
+
+footer {
+    margin-top: 25px;
+    font-size: 11px;
+    color: #77738f;
+}
+
+@keyframes float {
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+    50% { transform: scale(1.15); }
+}
+
+@keyframes shake {
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+}
+
+@media(max-width: 400px) {
+    .game-card {
+        padding: 25px 17px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}

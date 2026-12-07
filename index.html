@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Quest | Guessing Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game-container">
+
+    <header>
+        <div class="logo">🎯 NUMBER QUEST</div>
+        <p class="subtitle">Think smart. Guess the number!</p>
+    </header>
+
+    <section class="game-card">
+
+        <div class="game-icon">🔮</div>
+
+        <h1>Guess The Number</h1>
+        <p class="description">
+            I'm thinking of a number between 1 and 100.
+            Can you find it?
+        </p>
+
+        <div class="range">
+            <span>MIN: 1</span>
+            <span>MAX: 100</span>
+        </div>
+
+        <input
+            type="number"
+            id="guessInput"
+            placeholder="Enter your guess"
+            min="1"
+            max="100"
+        >
+
+        <button id="guessBtn">SUBMIT GUESS 🚀</button>
+
+        <p id="message" aria-live="polite">
+            Let's start the challenge!
+        </p>
+
+        <div class="stats">
+            <div class="stat-box">
+                <span>🎮</span>
+                <h2 id="attempts">0</h2>
+                <p>Attempts</p>
+            </div>
+
+            <div class="stat-box">
+                <span>🏆</span>
+                <h2 id="bestScore">--</h2>
+                <p>Best Score</p>
+            </div>
+        </div>
+
+        <button id="restartBtn" class="restart">
+            🔄 NEW GAME
+        </button>
+
+    </section>
+
+    <footer>
+        <p>Made with ❤️ using HTML, CSS & JavaScript</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
