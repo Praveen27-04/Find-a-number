@@ -4,73 +4,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Number Quest | Guessing Game</title>
+    <meta name="theme-color" content="#080b18">
+    <title>Number Quest | Challenge Your Mind</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="game-container">
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
 
-    <header>
-        <div class="logo">🎯 NUMBER QUEST</div>
-        <p class="subtitle">Think smart. Guess the number!</p>
+<main class="game-container">
+
+    <header class="header">
+        <div class="logo">✦ NUMBER QUEST</div>
+        <div class="tagline">THE ULTIMATE GUESSING CHALLENGE</div>
     </header>
 
     <section class="game-card">
 
-        <div class="game-icon">🔮</div>
+        <div class="game-icon">🎯</div>
+
+        <div class="level">✦ BRAIN CHALLENGE ✦</div>
 
         <h1>Guess The Number</h1>
+
         <p class="description">
-            I'm thinking of a number between 1 and 100.
-            Can you find it?
+            I'm thinking of a secret number.
+            Can you crack the code?
         </p>
 
-        <div class="range">
-            <span>MIN: 1</span>
-            <span>MAX: 100</span>
+        <div class="number-range">
+            <span>MIN <strong>01</strong></span>
+            <div class="range-line"></div>
+            <span>MAX <strong>100</strong></span>
         </div>
+
+        <label for="guessInput">ENTER YOUR GUESS</label>
 
         <input
             type="number"
             id="guessInput"
-            placeholder="Enter your guess"
+            placeholder="?"
             min="1"
             max="100"
+            autocomplete="off"
         >
 
-        <button id="guessBtn">SUBMIT GUESS 🚀</button>
+        <button id="guessBtn">
+            SUBMIT GUESS <span>➜</span>
+        </button>
 
-        <p id="message" aria-live="polite">
-            Let's start the challenge!
-        </p>
+        <div id="message" class="message" aria-live="polite">
+            ✨ Ready to test your luck?
+        </div>
 
         <div class="stats">
+
             <div class="stat-box">
-                <span>🎮</span>
+                <div class="stat-icon">🎮</div>
                 <h2 id="attempts">0</h2>
-                <p>Attempts</p>
+                <p>ATTEMPTS</p>
             </div>
 
             <div class="stat-box">
-                <span>🏆</span>
+                <div class="stat-icon">🏆</div>
                 <h2 id="bestScore">--</h2>
-                <p>Best Score</p>
+                <p>BEST SCORE</p>
+            </div>
+
+        </div>
+
+        <div class="history-section">
+            <div class="history-heading">
+                <span>GUESS HISTORY</span>
+                <span id="historyCount">0 guesses</span>
+            </div>
+
+            <div id="history" class="history-list">
+                <span class="empty-history">
+                    Your guesses will appear here
+                </span>
             </div>
         </div>
 
-        <button id="restartBtn" class="restart">
-            🔄 NEW GAME
+        <button id="restartBtn" class="restart-btn">
+            ↻ PLAY NEW GAME
         </button>
 
     </section>
 
     <footer>
-        <p>Made with ❤️ using HTML, CSS & JavaScript</p>
+        <p>CRAFTED WITH ❤️ USING HTML · CSS · JAVASCRIPT</p>
+        <p class="footer-small">Challenge your mind. Beat your record.</p>
     </footer>
 
-</div>
+</main>
 
 <script src="script.js"></script>
+
 </body>
 </html>
