@@ -1,96 +1,146 @@
 
+// NUMBER QUEST - GAME LOGIC
+
 let secretNumber;
 let attempts = 0;
 let gameOver = false;
+let guessHistory = [];
 
+// HTML Elements
 const guessInput = document.getElementById("guessInput");
 const guessBtn = document.getElementById("guessBtn");
 const restartBtn = document.getElementById("restartBtn");
+
 const message = document.getElementById("message");
 const attemptsDisplay = document.getElementById("attempts");
 const bestScoreDisplay = document.getElementById("bestScore");
 
-// Load saved high score
-let bestScore = localStorage.getItem("bestScore");
+const history = document.getElementById("history");
+const historyCount = document.getElementById("historyCount");
+
+// Load saved best score
+let bestScore = localStorage.getItem("numberQuestBest");
 
 bestScoreDisplay.textContent = bestScore || "--";
 
-// Generate random number
+
+// START NEW GAME
 function startGame() {
+
     secretNumber = Math.floor(Math.random() * 100) + 1;
 
     attempts = 0;
     gameOver = false;
+    guessHistory = [];
 
-    attemptsDisplay.textContent = 0;
+    attemptsDisplay.textContent = "0";
+
+    message.textContent = "✨ Ready to test your luck?";
+    message.className = "message";
+
     guessInput.value = "";
-
-    message.textContent = "Let's start the challenge!";
-    message.className = "";
+    guessInput.disabled = false;
 
     guessBtn.disabled = false;
-    guessBtn.style.opacity = "1";
 
-    guessInput.disabled = false;
+    history.innerHTML =
+        '<span class="empty-history">Your guesses will appear here</span>';
+
+    historyCount.textContent = "0 guesses";
+
     guessInput.focus();
 }
 
-// Check user guess
+
+// CHECK GUESS
 function checkGuess() {
 
     if (gameOver) return;
 
-    const guess = Number(guessInput.value);
+    const value = guessInput.value.trim();
+    const guess = Number(value);
 
+    // Validate input
     if (
-        guessInput.value.trim() === "" ||
+        value === "" ||
         !Number.isInteger(guess) ||
         guess < 1 ||
         guess > 100
     ) {
-        message.textContent = "⚠️ Enter a number from 1 to 100!";
-        message.className = "wrong";
+        message.textContent = "⚠️ Enter a valid number from 1 to 100!";
+        message.className = "message wrong";
         return;
     }
 
+    // Increase attempts
     attempts++;
 
     attemptsDisplay.textContent = attempts;
 
+    // Save guess
+    guessHistory.push(guess);
+
+    updateHistory();
+
+    // Correct answer
     if (guess === secretNumber) {
-
-        message.textContent =
-            `🎉 Correct! You found it in ${attempts} attempts!`;
-
-        message.className = "correct";
 
         gameOver = true;
 
-        if (bestScore === null || attempts < Number(bestScore)) {
+        message.textContent =
+            `🎉 Amazing! You found ${secretNumber} in ${attempts} attempts!`;
+
+        message.className = "message correct";
+
+        // Check best score
+        if (
+            bestScore === null ||
+            attempts < Number(bestScore)
+        ) {
+
             bestScore = attempts;
 
-            localStorage.setItem("bestScore", bestScore);
+            localStorage.setItem(
+                "numberQuestBest",
+                bestScore
+            );
 
             bestScoreDisplay.textContent = bestScore;
 
-            message.textContent += " 🏆 New Record!";
+            message.textContent += " 🏆 NEW RECORD!";
         }
 
-        guessBtn.disabled = true;
-        guessBtn.style.opacity = "0.5";
+        // Disable game input
         guessInput.disabled = true;
+        guessBtn.disabled = true;
 
-    } else if (guess < secretNumber) {
+        // Highlight correct guess
+        const lastGuess = history.lastElementChild;
 
-        message.textContent = "📈 Too Low! Try a Higher Number!";
-        message.className = "wrong";
+        if (lastGuess) {
+            lastGuess.classList.add("correct-guess");
+        }
 
-    } else {
-
-        message.textContent = "📉 Too High! Try a Lower Number!";
-        message.className = "wrong";
     }
 
+    // Guess is too low
+    else if (guess < secretNumber) {
+
+        message.textContent = "📈 TOO LOW! Try a higher number.";
+
+        message.className = "message wrong";
+
+    }
+
+    // Guess is too high
+    else {
+
+        message.textContent = "📉 TOO HIGH! Try a lower number.";
+
+        message.className = "message wrong";
+    }
+
+    // Clear input
     guessInput.value = "";
 
     if (!gameOver) {
@@ -98,17 +148,45 @@ function checkGuess() {
     }
 }
 
-// Button events
+
+// UPDATE GUESS HISTORY
+function updateHistory() {
+
+    history.innerHTML = "";
+
+    guessHistory.forEach(function(number) {
+
+        const item = document.createElement("span");
+
+        item.className = "history-item";
+
+        item.textContent = number;
+
+        history.appendChild(item);
+
+    });
+
+    historyCount.textContent =
+        guessHistory.length +
+        (guessHistory.length === 1 ? " guess" : " guesses");
+}
+
+
+// BUTTON EVENTS
 guessBtn.addEventListener("click", checkGuess);
 
 restartBtn.addEventListener("click", startGame);
 
-// Enter key support
+
+// ENTER KEY SUPPORT
 guessInput.addEventListener("keydown", function(event) {
+
     if (event.key === "Enter") {
         checkGuess();
     }
+
 });
 
-// Start first game
+
+// START GAME
 startGame();
